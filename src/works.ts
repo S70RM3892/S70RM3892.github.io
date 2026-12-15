@@ -28,7 +28,7 @@ export const SHELVES: { id: ShelfId; name: string }[] = [
 export const BASE = 'https://s70rm3892.github.io/';
 
 export const WORKS: Work[] = [
-  { repo: 'Sumitori', name: '墨しりとり', line: '英単語のしりとり。重ねた文字が多いほど、墨が大きく広がる。', shelf: 'kotoba', hidden: true },
+  { repo: 'Sumitori', name: '墨しりとり', line: '英単語のしりとり。重ねた文字が多いほど、墨が大きく広がる。', shelf: 'kotoba' },
   { repo: 'Kioxia', name: '単語道場', line: '多義語を意味ごとに覚え、忘れる前に復習する英単語帳。', shelf: 'kotoba' },
   { repo: 'Majicpie', name: '受験麻雀', sub: 'Majicpie', line: '英単語や化学の知識で牌をそろえる麻雀。友達とも打てる。', shelf: 'kotoba' },
   { repo: 'Moji-xotol', name: 'Moji-Xolotl', line: '来る文字を壁に刻み、お題の英単語を組み上げる。', shelf: 'kotoba' },
