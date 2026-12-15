@@ -1,0 +1,84 @@
+/* 墨は濃淡だけで組む。色は水面・棚の染み・触れた作品にだけ出す。 */
+@font-face { font-family: 'Shippori'; font-weight: 500; font-display: swap; src: url('/fonts/shippori-500.woff2') format('woff2'); }
+@font-face { font-family: 'Shippori'; font-weight: 800; font-display: swap; src: url('/fonts/shippori-800.woff2') format('woff2'); }
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f2f2f0, #0b0e13);
+  --ink: light-dark(#10151c, #e6e7e6);
+  --mid: light-dark(#555c66, #9aa1ab);
+  --pale: light-dark(#d3d5d6, #2a303a);
+  --plate: light-dark(#e7e8e7, #12161d);
+  --side: max(5vw, 18px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.7 'Shippori', 'Hiragino Mincho ProN', 'Yu Mincho', serif; overflow-x: clip; font-feature-settings: 'palt'; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2, b { font-weight: 800; }
+ul { list-style: none; }
+time { color: var(--mid); font-size: 14px; }
+
+/* 水面 */
+header { position: relative; height: clamp(520px, 88svh, 860px); overflow: hidden; }
+#water { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; -webkit-mask: linear-gradient(#000 70%, transparent 92%); mask: linear-gradient(#000 70%, transparent 92%); }
+h1 { position: absolute; top: clamp(28px, 7vh, 72px); right: var(--side); writing-mode: vertical-rl; font-size: clamp(76px, min(21vw, 19svh), 176px); line-height: 1; letter-spacing: 0.04em; pointer-events: none; }
+nav { align-items: baseline; position: absolute; left: var(--side); right: var(--side); bottom: 14px; display: flex; gap: clamp(18px, 4vw, 44px); border-top: 1px solid var(--ink); padding-top: 4px; }
+nav a { font-weight: 800; font-size: 19px; padding: 9px 0; min-height: 44px; }
+nav a, .shelf b, .top h2 { background: linear-gradient(currentColor, currentColor) 0 92% / 0 2px no-repeat; transition: background-size 0.35s; }
+nav p { margin-left: auto; padding: 9px 0; }
+nav a:hover { background-size: 100% 2px; }
+
+/* 画面の版: 普段は墨の濃さだけ。触れると、にじみの形で本来の色が広がる */
+.pic { position: relative; display: block; aspect-ratio: 8 / 5; overflow: hidden; background: var(--plate); }
+.pic i, .pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic i { background: var(--ink); -webkit-mask: var(--ink-img) top / cover no-repeat; mask: var(--ink-img) top / cover no-repeat; transition: opacity 0.5s 0.25s; }
+.pic img { object-fit: cover; object-position: top; -webkit-mask: url('/blot.svg') 50% 50% / 0 0 no-repeat; mask: url('/blot.svg') 50% 50% / 0 0 no-repeat; transition: mask-size 0.9s cubic-bezier(0.3, 0, 0.2, 1), -webkit-mask-size 0.9s cubic-bezier(0.3, 0, 0.2, 1); }
+a:hover .pic img, a:focus-visible .pic img, .lit .pic img { -webkit-mask-size: 260vmax 260vmax; mask-size: 260vmax 260vmax; }
+a:hover .pic img, a:focus-visible .pic img { -webkit-mask-size: 1900px 1900px; mask-size: 1900px 1900px; }
+.lit .pic img { -webkit-mask-size: 1500px 1500px; mask-size: 1500px 1500px; }
+
+main { padding: clamp(28px, 5vw, 64px) var(--side) 0; }
+.top a { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: end; }
+.top p:first-child { color: var(--mid); font-size: 15px; }
+.top h2 { display: inline; font-size: clamp(34px, 5vw, 62px); line-height: 1.25; background-position: 0 96%; }
+.top .line { margin: 10px 0 8px; max-width: 24em; }
+
+/* 棚 */
+.shelf { position: relative; display: grid; grid-template-columns: clamp(96px, 15vw, 210px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); margin-top: clamp(80px, 12vw, 160px); scroll-margin-top: 32px; }
+.stain { position: absolute; z-index: -1; width: clamp(300px, 42vw, 560px); height: auto; aspect-ratio: 1; left: calc(var(--side) * -1 - clamp(110px, 15vw, 210px)); top: clamp(-120px, -9vw, -60px); }
+.head h2 { writing-mode: vertical-rl; font-size: clamp(58px, 8vw, 108px); line-height: 1; letter-spacing: 0.06em; margin-left: auto; }
+.head { position: sticky; top: 32px; align-self: start; display: flex; justify-content: flex-end; }
+.shelf ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 52px) clamp(14px, 2.2vw, 30px); }
+.shelf li { grid-column: span 4; }
+.shelf[data-n='5'] li:nth-child(-n + 2), .shelf[data-n='6'] li { grid-column: span 6; }
+.shelf li.plain { grid-column: 1 / -1; border-top: 1px solid var(--pale); padding-top: 14px; }
+.shelf b { display: inline; font-size: clamp(18px, 1.9vw, 25px); line-height: 1.35; }
+.shelf b small { font: inherit; font-weight: 500; font-size: 14px; color: var(--mid); margin-left: 0.6em; }
+.shelf .pic { margin-bottom: 12px; }
+.shelf .line, .shelf time { display: block; }
+.shelf .line { font-size: 15px; line-height: 1.6; margin-top: 4px; }
+a:hover b, a:hover h2 { background-size: 100% 2px; }
+footer { margin: clamp(90px, 12vw, 160px) var(--side) 0; border-top: 1px solid var(--ink); padding: 18px 0 40px; font-size: 15px; }
+footer a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 8px 0; }
+
+@media (max-width: 720px) {
+  .top a { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .top { margin-inline: calc(var(--side) * -1); }
+  .top div { padding-inline: var(--side); }
+  .shelf { display: block; }
+  .head { position: static; justify-content: flex-start; margin-bottom: 34px; }
+  .head h2 { margin: 0; font-size: 72px; }
+  .shelf ul { gap: 30px 14px; }
+  .shelf li, .shelf[data-n] li { grid-column: span 6; }
+  .shelf[data-n] li:first-child, .shelf[data-n='6'] li:last-child, .shelf[data-n] li.plain { grid-column: 1 / -1; }
+  .shelf li:first-child b, .shelf[data-n='6'] li:last-child b { font-size: 24px; }
+  .shelf .line { font-size: 14px; }
+  nav { flex-wrap: wrap; }
+  nav p { margin: 0; width: 100%; padding: 0 0 6px; order: -1; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

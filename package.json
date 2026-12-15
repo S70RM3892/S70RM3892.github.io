@@ -1,0 +1,24 @@
+{
+  "name": "sumi-no-kura",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "shots": "node scripts/shots.mjs",
+    "updated": "node scripts/updated.mjs",
+    "fonts": "node scripts/fonts.mjs",
+    "deploy": "npm run updated && npm test && npm run build && node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0",
+    "sharp": "^0.34.0",
+    "subset-font": "^2.4.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}
