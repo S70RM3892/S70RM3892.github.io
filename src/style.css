@@ -82,3 +82,11 @@ footer a { text-decoration: underline; text-underline-offset: 4px; display: inli
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ほかの作品の横の枠で開かれたとき: 選ぶことだけに絞る */
+.framed header { height: auto; min-height: 0; padding: 22px var(--side) 0; }
+.framed h1 { position: static; writing-mode: horizontal-tb; font-size: 52px; line-height: 1.2; }
+.framed nav { position: static; margin-top: 18px; }
+.framed main { padding-top: 0; }
+.framed .shelf { margin-top: 28px; }
+.framed .top, .framed footer, .framed nav p, .framed .shelf li:has(a[href$='/Sumitori/']) { display: none; }

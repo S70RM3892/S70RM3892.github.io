@@ -38,13 +38,19 @@ function pattern(seed: number, count: number, centers: [number, number][], size 
   });
 }
 
+/** 墨しりとりなどの横の枠で開かれているとき。軽くするため、動く墨は止めて 1 枚の絵にする */
+const framed = self !== top;
+document.documentElement.classList.toggle('framed', framed);
+
 // ── 水面 ──
 const canvas = document.querySelector<HTMLCanvasElement>('#water')!;
-const water = new Nagashi(canvas, dusk());
+const water = new Nagashi(canvas, dusk(), !framed);
 if (water.ok) {
   const wide = innerWidth > innerHeight;
   const centers: [number, number][] = wide ? [[-0.42, -0.02], [0.12, 0.2], [-0.95, 0.3], [0.2, -0.42]] : [[-0.3, 0.02], [0.24, -0.55], [-0.5, 0.8]];
-  pattern(41, 38, centers, 1.05).forEach((d, i) => water.drop(d, 150 + i * 110));
+  const drops = pattern(41, 38, centers, 1.05);
+  if (framed) water.set(drops);
+  else drops.forEach((d, i) => water.drop(d, 150 + i * 110));
   let turn = 0;
   canvas.addEventListener('pointerdown', (ev) => {
     const b = canvas.getBoundingClientRect();
