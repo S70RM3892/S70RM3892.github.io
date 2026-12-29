@@ -50,6 +50,7 @@ export const WORKS: Work[] = [
   { repo: 'ketcha', name: '全統記述 偏差値⇄得点', line: '偏差値と得点を、どちらからでも換算する。', shelf: 'juken' },
   { repo: 'Note', name: 'Sumi Note', sub: '墨ノート', line: '暗記テープと復習がついた、ペンのための手書きノート。', shelf: 'juken' },
   { repo: 'Watchper-study', url: 'https://watchper-study-lohq.onrender.com/', name: 'Watchper', line: '友達と通話しながら、過去問の計測もボードの書き込みも一緒にする自習室。', shelf: 'juken' },
+  { repo: 'Kenkyu', name: '石段', line: '初学から京大の二次まで、5 教科を単元ごとに一段ずつ進む問題集。', shelf: 'juken' },
 
   { repo: '-kikori', name: 'ドパドパ木こり', line: '斧を振って木を斬り続ける、止まらない木こりゲーム。', shelf: 'asobi' },
   { repo: 'veranda-hayaoshi', name: 'サビ早押しクイズ', sub: 'ベランダ教', line: 'サビを聴いて、曲名かサムネを早押しで当てる。', shelf: 'asobi' },
