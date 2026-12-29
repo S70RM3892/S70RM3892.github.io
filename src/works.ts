@@ -50,6 +50,7 @@ export const WORKS: Work[] = [
 
   { repo: '-kikori', name: 'ドパドパ木こり', line: '斧を振って木を斬り続ける、止まらない木こりゲーム。', shelf: 'asobi' },
   { repo: 'veranda-hayaoshi', name: 'サビ早押しクイズ', sub: 'ベランダ教', line: 'サビを聴いて、曲名かサムネを早押しで当てる。', shelf: 'asobi' },
+  { repo: 'conapare-y', name: '有線イヤホン比較', line: '用途と予算から、5,000円までの中華有線イヤホンを 1 本に絞る。', shelf: 'asobi' },
   { repo: 'basebalggggh', name: 'ソフトボール道場', line: 'ルールから状況判断まで、ソフトボールの終わらないクイズ。', shelf: 'asobi' },
   { repo: 'yokai-taisen', name: '妖怪大戦', line: '6 体ずつで戦うリアルタイム対戦。', shelf: 'asobi', plain: true },
 ];
