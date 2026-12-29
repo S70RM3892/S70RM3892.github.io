@@ -6,6 +6,8 @@ export type ShelfId = 'kotoba' | 'kagaku' | 'juken' | 'asobi';
 export interface Work {
   /** リポジトリ名。https://s70rm3892.github.io/<repo>/ に飛ぶ */
   repo: string;
+  /** GitHub Pages の外で動いている作品だけ、その URL */
+  url?: string;
   name: string;
   /** 読みや添え書き（あれば） */
   sub?: string;
@@ -47,6 +49,7 @@ export const WORKS: Work[] = [
   { repo: 'opHen-kyoto-u', name: '京大理系 合格可能性シミュレータ', line: '京大オープンの素点から、学科ごとの判定を出す。', shelf: 'juken' },
   { repo: 'ketcha', name: '全統記述 偏差値⇄得点', line: '偏差値と得点を、どちらからでも換算する。', shelf: 'juken' },
   { repo: 'Note', name: 'Sumi Note', sub: '墨ノート', line: '暗記テープと復習がついた、ペンのための手書きノート。', shelf: 'juken' },
+  { repo: 'Watchper-study', url: 'https://watchper-study-lohq.onrender.com/', name: 'Watchper', line: '友達と通話しながら、過去問の計測もボードの書き込みも一緒にする自習室。', shelf: 'juken' },
 
   { repo: '-kikori', name: 'ドパドパ木こり', line: '斧を振って木を斬り続ける、止まらない木こりゲーム。', shelf: 'asobi' },
   { repo: 'veranda-hayaoshi', name: 'サビ早押しクイズ', sub: 'ベランダ教', line: 'サビを聴いて、曲名かサムネを早押しで当てる。', shelf: 'asobi' },
@@ -54,6 +57,6 @@ export const WORKS: Work[] = [
   { repo: 'yokai-taisen', name: '妖怪大戦', line: '6 体ずつで戦うリアルタイム対戦。', shelf: 'asobi', plain: true },
 ];
 
-export const urlOf = (w: Work) => `${BASE}${w.repo}/`;
+export const urlOf = (w: Work) => w.url ?? `${BASE}${w.repo}/`;
 /** ファイル名に使う名前（先頭のハイフンを避ける） */
 export const slug = (repo: string) => repo.replace(/^-+/, '').toLowerCase();

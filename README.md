@@ -4,7 +4,7 @@
 
 ## 作品を足す
 
-1. `src/works.ts` に 1 件足す（リポジトリ名、名前、ひとこと、棚）
+1. `src/works.ts` に 1 件足す（リポジトリ名、名前、ひとこと、棚。GitHub Pages の外で動くものは `url` も）
 2. `npm run shots -- <リポジトリ名>` で画面を撮る（Chrome が要る）
 3. `npm run fonts` で、新しい文字を書体に入れる
 4. `npm run deploy` で公開する（ビルドした結果を `gh-pages` ブランチに置く）

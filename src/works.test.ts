@@ -14,6 +14,10 @@ test('どの棚にも作品があり、全作品へのリンクが HTML に入�
   for (const s of SHELVES) expect(shown().some((w) => w.shelf === s.id)).toBe(true);
   for (const w of shown()) expect(html).toContain(`href="${urlOf(w)}"`);
 });
+test('GitHub Pages の外にある作品は、その URL に飛ぶ', () => {
+  expect(urlOf(WORKS.find((w) => w.repo === 'Watchper-study')!)).toBe('https://watchper-study-lohq.onrender.com/');
+  expect(urlOf(WORKS.find((w) => w.repo === 'Kioxia')!)).toBe('https://s70rm3892.github.io/Kioxia/');
+});
 test('先頭に出すのは、絵のある作品のうち更新が最も新しいもの', () => {
   expect(newest({ Kioxia: '2026-01-02T00:00:00Z', Chemyth: '2026-01-03T00:00:00Z', 'yokai-taisen': '2027-01-01T00:00:00Z' }).repo).toBe('Chemyth');
 });
